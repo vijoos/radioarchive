@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- All colours are applied in Compose; this theme only removes the
+         system action bar so the app draws its own. -->
+    <style name="Theme.OldTimeRadio" parent="android:Theme.Material.NoActionBar">
+        <item name="android:statusBarColor">#1A1206</item>
+        <item name="android:navigationBarColor">#1A1206</item>
+    </style>
+</resources>

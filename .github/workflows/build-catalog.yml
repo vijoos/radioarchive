@@ -1,0 +1,63 @@
+name: Build catalog
+
+on:
+  workflow_dispatch: {}
+  schedule:
+    # 03:17 UTC on the 1st of every month
+    - cron: "17 3 1 * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-catalog
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install requests
+
+      - name: Build catalog.json and catalog_report.md
+        run: |
+          python3 scripts/build_catalog.py \
+            --config channels.json \
+            --out-catalog catalog.json \
+            --out-report catalog_report.md
+
+      - name: Upload artifacts (even if the commit step is skipped)
+        uses: actions/upload-artifact@v4
+        with:
+          name: catalog
+          path: |
+            catalog.json
+            catalog_report.md
+
+      - name: Copy catalog into app assets (bundled fallback)
+        run: |
+          mkdir -p app/src/main/assets
+          cp catalog.json app/src/main/assets/catalog.json
+
+      - name: Commit results back to the repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add catalog.json catalog_report.md app/src/main/assets/catalog.json || true
+          if ! git diff --cached --quiet; then
+            git commit -m "Catalog build ($(date -u +%Y-%m-%dT%H:%MZ))"
+            git pull --rebase origin "${GITHUB_REF_NAME}" || true
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          else
+            echo "No catalog changes to commit."
+          fi
