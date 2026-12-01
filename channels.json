@@ -1,0 +1,98 @@
+{
+  "epoch_utc": "2026-01-01T00:00:00Z",
+  "_comment": [
+    "Channel membership is curated by SERIES, never by archive.org genre tags.",
+    "search_query values are hints built from series titles; they were NOT all verified",
+    "against live archive.org responses at the time of writing. The build action reports",
+    "exactly what each query matched in catalog_report.md - read it after the first run.",
+    "Optional per-series keys: identifiers (explicit item ids, skips the search),",
+    "series_label (display name), file_filter (regex on mp3 filenames), max_items,",
+    "server (override the derived iaXXX.us.archive.org host)."
+  ],
+  "channels": [
+    {
+      "id": "mystery",
+      "name": "Mystery",
+      "tagline": "Cliffhangers and crooks from the golden age",
+      "accent": "#7E57C2",
+      "series": [
+        { "series": "The Shadow", "search_query": "collection:(old_time_radio) AND title:(\"The Shadow\") AND mediatype:(audio)" },
+        { "series": "Suspense", "search_query": "collection:(old_time_radio) AND title:(Suspense) AND mediatype:(audio)" },
+        { "series": "Mr. Keen Tracer of Lost Persons", "search_query": "collection:(old_time_radio) AND title:(\"Mr. Keen\") AND mediatype:(audio)" },
+        { "series": "The Whistler", "search_query": "collection:(old_time_radio) AND title:(Whistler) AND mediatype:(audio)" }
+      ]
+    },
+    {
+      "id": "horror",
+      "name": "Horror",
+      "tagline": "Lights out. Quiet please.",
+      "accent": "#C62828",
+      "series": [
+        { "series": "Lights Out", "search_query": "collection:(old_time_radio) AND title:(\"Lights Out\") AND mediatype:(audio)" },
+        { "series": "Inner Sanctum", "search_query": "collection:(old_time_radio) AND title:(\"Inner Sanctum\") AND mediatype:(audio)" },
+        { "series": "Quiet Please", "search_query": "collection:(old_time_radio) AND title:(\"Quiet Please\") AND mediatype:(audio)" },
+        { "series": "The Hermit's Cave", "search_query": "collection:(old_time_radio) AND title:(\"Hermit's Cave\") AND mediatype:(audio)" }
+      ]
+    },
+    {
+      "id": "comedy",
+      "name": "Comedy",
+      "tagline": "Jokes that survived the decades",
+      "accent": "#F9A825",
+      "series": [
+        { "series": "The Jack Benny Program", "search_query": "collection:(old_time_radio) AND title:(\"Jack Benny\") AND mediatype:(audio)" },
+        { "series": "Fibber McGee and Molly", "search_query": "collection:(old_time_radio) AND title:(\"Fibber McGee\") AND mediatype:(audio)" },
+        { "series": "Burns and Allen", "search_query": "collection:(old_time_radio) AND title:(\"Burns and Allen\") AND mediatype:(audio)" },
+        { "series": "The Fred Allen Show", "search_query": "collection:(old_time_radio) AND title:(\"Fred Allen\") AND mediatype:(audio)" }
+      ]
+    },
+    {
+      "id": "drama",
+      "name": "Drama",
+      "tagline": "Hollywood on the radio dial",
+      "accent": "#00838F",
+      "series": [
+        { "series": "Lux Radio Theatre", "search_query": "collection:(old_time_radio) AND title:(\"Lux Radio Theatre\") AND mediatype:(audio)" },
+        { "series": "Cavalcade of America", "search_query": "collection:(old_time_radio) AND title:(\"Cavalcade of America\") AND mediatype:(audio)" },
+        { "series": "Screen Guild Theater", "search_query": "collection:(old_time_radio) AND title:(\"Screen Guild\") AND mediatype:(audio)" }
+      ]
+    },
+    {
+      "id": "scifi",
+      "name": "Sci-Fi",
+      "tagline": "Tomorrow's news, yesterday",
+      "accent": "#00695C",
+      "series": [
+        { "series": "X Minus One", "search_query": "collection:(old_time_radio) AND title:(\"X Minus One\") AND mediatype:(audio)" },
+        { "series": "Dimension X", "search_query": "collection:(old_time_radio) AND title:(\"Dimension X\") AND mediatype:(audio)" },
+        { "series": "2000 Plus", "search_query": "collection:(old_time_radio) AND title:(\"2000 Plus\") AND mediatype:(audio)" },
+        { "series": "Escape", "search_query": "collection:(old_time_radio) AND title:(Escape) AND mediatype:(audio)" }
+      ]
+    },
+    {
+      "id": "police",
+      "name": "Police",
+      "tagline": "The beat, as they walked it",
+      "accent": "#1565C0",
+      "series": [
+        { "series": "Dragnet", "search_query": "collection:(old_time_radio) AND title:(Dragnet) AND mediatype:(audio)" },
+        { "series": "Gang Busters", "search_query": "collection:(old_time_radio) AND title:(\"Gang Busters\") AND mediatype:(audio)" },
+        { "series": "Broadway Is My Beat", "search_query": "collection:(old_time_radio) AND title:(\"Broadway Is My Beat\") AND mediatype:(audio)" },
+        { "series": "Calling All Cars", "search_query": "collection:(old_time_radio) AND title:(\"Calling All Cars\") AND mediatype:(audio)" }
+      ]
+    },
+    {
+      "id": "detective",
+      "name": "Detective",
+      "tagline": "Private eyes, public enemies",
+      "accent": "#4E342E",
+      "series": [
+        { "series": "The Adventures of Sam Spade", "search_query": "collection:(old_time_radio) AND title:(\"Sam Spade\") AND mediatype:(audio)", "series_label": "Sam Spade" },
+        { "series": "Philip Marlowe", "search_query": "collection:(old_time_radio) AND title:(\"Philip Marlowe\") AND mediatype:(audio)" },
+        { "series": "Yours Truly Johnny Dollar", "search_query": "collection:(old_time_radio) AND title:(\"Johnny Dollar\") AND mediatype:(audio)" },
+        { "series": "Nero Wolfe", "search_query": "collection:(old_time_radio) AND title:(\"Nero Wolfe\") AND mediatype:(audio)" },
+        { "series": "Richard Diamond", "search_query": "collection:(old_time_radio) AND title:(\"Richard Diamond\") AND mediatype:(audio)" }
+      ]
+    }
+  ]
+}
