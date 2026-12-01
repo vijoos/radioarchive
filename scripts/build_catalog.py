@@ -20,6 +20,7 @@ Only the standard library plus `requests` is used.
 from __future__ import annotations
 
 import argparse
+import calendar
 import hashlib
 import json
 import math
@@ -635,17 +636,31 @@ class SeriesStats:
         return flags
 
 
+def utc_to_ms(text) -> int:
+    """Parse a 'YYYY-MM-DDTHH:MM:SSZ' UTC timestamp to epoch milliseconds.
+
+    Uses calendar.timegm, NOT time.mktime: mktime interprets the struct as
+    *local* time, which would shift the playhead by the build machine's UTC
+    offset (up to 14 hours of drift in the schedule).
+    """
+    try:
+        return calendar.timegm(time.strptime(str(text).strip(), "%Y-%m-%dT%H:%M:%SZ")) * 1000
+    except (ValueError, TypeError, OverflowError):
+        raise SystemExit("epoch_utc must look like 2026-01-01T00:00:00Z (got %r)" % (text,))
+
+
 def build_playlist(series_buckets, seed: int):
     """Master playlist for one channel.
 
     * The series is picked first, then the episode inside it (a seeded shuffle
       per series), never the other way round.
-    * Fairness: at every step the series with the most episodes still in reserve
-      plays (ties broken by a seeded rotation). That keeps a 900-episode series
-      from swamping a 40-episode one - they alternate while both have stock -
-      and it also means no long tail of one series back to back when the small
-      ones run dry: the leftovers are spread through the schedule instead.
-    * No series twice in a row unless it is the only one with episodes left.
+    * Fairness: at every slot the series with the most episodes still in reserve
+      plays (ties broken by a seeded rotation offset). A 900-episode series and
+      a 40-episode one alternate while both have stock, so the big one never
+      swamps the small one; once the small ones run dry its surplus is spread
+      through the tail instead of clumping at one end.
+    * No series twice in a row whenever any other series still has episodes
+      (asserted below; a violation means the algorithm regressed).
     * Deterministic: same seed -> identical order on every device and run.
     """
     pools = []
@@ -653,12 +668,13 @@ def build_playlist(series_buckets, seed: int):
         episodes = list(bucket["episodes"])
         if not episodes:
             continue
-        rng = random.Random(seed * 1_000_003 + index * 7_919 + len(episodes))
+        rng = random.Random(seed_for("shuffle", seed, bucket["series"], index,
+                                     len(episodes)))
         rng.shuffle(episodes)
         pools.append({
             "series": bucket["series"],
             "queue": collections.deque(episodes),
-            # rotation offset keeps ties from always breaking the same way
+            # seeded rotation offset so ties do not always break the same way
             "tie": rng.random(),
         })
     if not pools:
@@ -671,6 +687,8 @@ def build_playlist(series_buckets, seed: int):
         candidates = [p for p in pools if p["queue"]]
         eligible = [p for p in candidates if p["series"] != previous] or candidates
         chosen = max(eligible, key=lambda p: (len(p["queue"]), -p["tie"]))
+        assert chosen["series"] != previous or len(candidates) == 1, \
+            "adjacent repeat of series %s" % chosen["series"]
         playlist.append(dict(chosen["queue"].popleft()))
         previous = chosen["series"]
     return playlist
@@ -713,7 +731,7 @@ def load_config(path: str) -> dict:
 
 def build(config: dict, client: ArchiveClient, now: str):
     epoch_utc = config.get("epoch_utc", "2026-01-01T00:00:00Z")
-    epoch_ms = int(time.mktime(time.strptime(epoch_utc, "%Y-%m-%dT%H:%M:%SZ")) * 1000)
+    epoch_ms = utc_to_ms(epoch_utc)
     channels_out = []
     all_stats = []
 
